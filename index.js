@@ -11,8 +11,11 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.post("/api/newsletter",emailLimiter, newsletterSubscription);
-app.post("/api/contact-form",emailLimiter, contactFormSubmission);
+app.get("/", (req, res) => {
+  res.send("Email Service is running");
+});
+app.post("/api/newsletter", emailLimiter, newsletterSubscription);
+app.post("/api/contact-form", emailLimiter, contactFormSubmission);
 
 const port = process.env.PORT || 8080;
 
