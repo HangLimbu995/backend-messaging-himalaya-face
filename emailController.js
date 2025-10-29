@@ -9,6 +9,7 @@ export const transport = async ({ service, email, pass }) => {
 
     const transporter = await nodemailer.createTransport({
       service,
+
       auth: {
         user: email,
         pass,
@@ -111,8 +112,6 @@ export const contactFormSubmission = async (req, res) => {
     }
     const { email, message, name, subject } = parseResult.data;
 
-
-
     const senderEmail = process.env.EMAIL_USER;
     const pass = process.env.EMAIL_APP_PASS;
     const receiverEmail = process.env.RECEIVER_EMAIL;
@@ -123,7 +122,7 @@ export const contactFormSubmission = async (req, res) => {
       pass,
     });
 
-   await emailTransporter.sendMail({
+    await emailTransporter.sendMail({
       from: senderEmail,
       to: receiverEmail,
       subject: `New Contact Message — ${subject}`,
